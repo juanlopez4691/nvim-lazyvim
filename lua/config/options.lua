@@ -43,6 +43,9 @@ vim.lsp.codelens.enable(true)
 -- Disable PERL provider
 vim.g.loaded_perl_provider = 0
 
+-- Disable Node provider
+vim.g.loaded_node_provider = 0
+
 -- Enable AI virtual text
 vim.g.ai_cmp = false
 
