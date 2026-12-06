@@ -39,7 +39,7 @@ nvim
 
 | Language | LSP | Formatter | Linter |
 | ---------- | ----- | ----------- | -------- |
-| PHP | Intelephense | Pint, PHPCBF | PHPStan, PHPCS |
+| PHP | PHPantom | Pint, PHPCBF | PHPStan, PHPCS |
 | Blade | blade-nav | blade-formatter | — |
 | Twig | Twiggy LSP | — | — |
 | JavaScript/TypeScript | vtsls | Prettierd | ESLint |
@@ -73,7 +73,6 @@ nvim
 lua/
 ├── config/
 │   ├── autocmds/      # Autocommands by category
-│   ├── intelephense/  # PHP LSP stubs
 │   ├── keys/          # Keymaps by category
 │   ├── autocmds.lua   # Autocommand entry point
 │   ├── filetypes.lua  # Filetype detection
