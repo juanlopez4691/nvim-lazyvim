@@ -6,7 +6,6 @@ return {
       "blade-formatter",
       "docker-compose-language-service",
       "dockerfile-language-server",
-      "intelephense",
       "json-lsp",
       "lua-language-server",
       "marksman",

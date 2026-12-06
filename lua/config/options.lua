@@ -34,8 +34,8 @@ vim.g.root_spec = {
   "cwd", -- finally current working dir
 }
 
--- intelephense as PHP LSP
-vim.g.lazyvim_php_lsp = "intelephense"
+-- phpantom as PHP LSP
+vim.g.lazyvim_php_lsp = "phpantom_lsp"
 
 -- Enable LSP code lens
 vim.lsp.codelens.enable(true)
