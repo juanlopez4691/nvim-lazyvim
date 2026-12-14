@@ -40,35 +40,35 @@ return {
 
     -- Prompts sent with `ask`; all share the same mode, icon and options.
     local prompts = {
-      { "oB", "@buffers: ", "Ask Opencode (buffers)…" },
-      { "ob", "@buffer: ", "Ask Opencode (buffer)…" },
-      { "od", "@diff ", "Ask Opencode (diff)…" },
-      { "om", "@marks ", "Ask Opencode (marks)…" },
-      { "ov", "@visible ", "Ask about visible text" },
-      { "ox", "@quickfix ", "Ask Opencode (quickfix)…" },
-      { "oi", "", "Ask Opencode (empty)" },
-      { "oI", "@this: ", "Ask Opencode (context)…" },
-      { "of", "@this fix: ", "Fix with Opencode" },
-      { "oe", "@this explain: ", "Explain with Opencode" },
-      { "or", "@this review: ", "Review with Opencode" },
-      { "oo", "@this optimize: ", "Optimize with Opencode" },
-      { "os", "@this test: ", "Test with Opencode" },
-      { "oD", "@this diagnose: ", "Diagnose with Opencode" },
+      { "aB", "@buffers: ", "Ask Opencode (buffers)…" },
+      { "ab", "@buffer: ", "Ask Opencode (buffer)…" },
+      { "ad", "@diff ", "Ask Opencode (diff)…" },
+      { "am", "@marks ", "Ask Opencode (marks)…" },
+      { "av", "@visible ", "Ask about visible text" },
+      { "ax", "@quickfix ", "Ask Opencode (quickfix)…" },
+      { "ai", "", "Ask Opencode (empty)" },
+      { "aI", "@this: ", "Ask Opencode (context)…" },
+      { "af", "@this fix: ", "Fix with Opencode" },
+      { "ae", "@this explain: ", "Explain with Opencode" },
+      { "ar", "@this review: ", "Review with Opencode" },
+      { "ao", "@this optimize: ", "Optimize with Opencode" },
+      { "as", "@this test: ", "Test with Opencode" },
+      { "aD", "@this diagnose: ", "Diagnose with Opencode" },
     }
 
     -- Session commands driven by `command`.
     local commands = {
-      { "oc", "session.close", "Close session", { "n" } },
-      { "on", "session.new", "New session", { "n" } },
-      { "ou", "session.half.page.up", "Scroll Opencode up", { "n" } },
-      { "oj", "session.half.page.down", "Scroll Opencode down", { "n" } },
+      { "ac", "session.close", "Close session", { "n" } },
+      { "an", "session.new", "New session", { "n" } },
+      { "au", "session.half.page.up", "Scroll Opencode up", { "n" } },
+      { "aj", "session.half.page.down", "Scroll Opencode down", { "n" } },
     }
 
     local spec = {
-      { "<leader>o", group = "opencode", desc = "OpenCode", icon = "󰚩 " },
+      { "<leader>a", group = "ai", desc = "AI (OpenCode)", icon = "󰚩 " },
 
       {
-        "<leader>oa",
+        "<leader>aa",
         function()
           require("opencode").ask("@this: ", { submit = true })
         end,
@@ -78,7 +78,7 @@ return {
       },
 
       {
-        "<leader>og",
+        "<leader>ag",
         function()
           return require("opencode").operator("@this ")
         end,
@@ -88,7 +88,7 @@ return {
         desc = "Add range to Opencode",
       },
       {
-        "<leader>ol",
+        "<leader>al",
         function()
           return require("opencode").operator("@this ") .. "_"
         end,
@@ -118,7 +118,7 @@ return {
       },
 
       {
-        "<leader>ot",
+        "<leader>at",
         function()
           require("snacks.terminal").toggle(opencode_cmd, snacks_terminal_opts)
         end,
@@ -127,7 +127,7 @@ return {
         desc = "Toggle Opencode",
       },
       {
-        "<leader>oq",
+        "<leader>aq",
         function()
           local win = require("snacks.terminal").get(opencode_cmd, { create = false })
           if win then
@@ -140,7 +140,7 @@ return {
       },
       -- Action/Selection
       {
-        "<leader>oX",
+        "<leader>aX",
         function()
           require("opencode").select()
         end,
