@@ -13,10 +13,6 @@ wk.add({
   },
 })
 
--- Remove default keymaps
-pcall(keymap.del, "n", "<leader>cs")
-pcall(keymap.del, "n", "<leader>cS")
-
 -- Symbols outline for current buffer and workspace
 local symbols_filter = {
   "Class",

@@ -1,12 +1,6 @@
 local keymap = vim.keymap
 local split = require("helpers.split")
 
--- Remove original keymaps
-pcall(keymap.del, "n", "<C-h>")
-pcall(keymap.del, "n", "<C-l>")
-pcall(keymap.del, "n", "<C-j>")
-pcall(keymap.del, "n", "<C-k>")
-
 -- Navigate splits
 keymap.set("n", "<C-h>", split.jump_split_with_wrap("h", "l"), { desc = "Jump to split left" })
 keymap.set("n", "<C-l>", split.jump_split_with_wrap("l", "h"), { desc = "Jump to split right" })

@@ -51,10 +51,7 @@ local actions = {
   { key = "e", fkey = "F12", action = safe_dapui_call("eval"), desc = "[F12] Eval" },
 }
 
--- Remove the default keymaps we redefine below
-for _, a in ipairs(actions) do
-  pcall(keymap.del, "n", "<leader>d" .. a.key)
-end
+-- Remove a default keymap we don't redefine
 pcall(keymap.del, "n", "<leader>dg")
 
 local spec = { mode = { "n" } }
