@@ -60,8 +60,8 @@ return {
     local commands = {
       { "oc", "session.close", "Close session", { "n" } },
       { "on", "session.new", "New session", { "n" } },
-      { "ou", "session.half.page.up", "Scroll Opencode up", "n" },
-      { "oj", "session.half.page.down", "Scroll Opencode down", "n" },
+      { "ou", "session.half.page.up", "Scroll Opencode up", { "n" } },
+      { "oj", "session.half.page.down", "Scroll Opencode down", { "n" } },
     }
 
     local spec = {
