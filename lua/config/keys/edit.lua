@@ -26,7 +26,7 @@ keymap.set("i", "<A-C>", "<C-k>,C")
 keymap.set("i", "<A-1>", "<C-k>~!")
 keymap.set("i", "<A-/>", "<C-k>~?")
 keymap.set("i", "<A-.>", "<C-k>~.")
-keymap.set("i", '<A-">', "<C-k:>")
+keymap.set("i", '<A-">', "<C-k>:")
 
 -- Move cursor while in insert mode (naughty boy!)
 -- Should not start a new undo sequence
