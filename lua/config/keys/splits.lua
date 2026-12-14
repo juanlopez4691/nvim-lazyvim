@@ -29,6 +29,6 @@ for direction, keys in pairs({
   for _, key in ipairs(keys) do
     keymap.set("n", key, function()
       split.resize(direction)
-    end, { silent = true })
+    end, { silent = true, desc = "Resize split " .. direction })
   end
 end
