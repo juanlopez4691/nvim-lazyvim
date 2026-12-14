@@ -36,11 +36,7 @@ keymap.set("i", "<A-l>", "<C-G>U<Right>")
 -- Redefine backspace to start a new undo sequence
 keymap.set("i", "<C-H>", "<C-G>u<C-H>")
 
--- Yank to unnamed register, paste from unnamed register
-keymap.set("n", "<leader>y", '"+y', { noremap = true, silent = true, desc = "Yank to clipboard" })
-keymap.set("x", "<leader>y", '"+y', { noremap = true, silent = true, desc = "Yank selection to clipboard" })
-keymap.set({ "n" }, "<leader>Y", '"+y$', { noremap = true, silent = true, desc = "Yank to end of line to clipboard" })
-keymap.set({ "n", "x" }, "<leader>p", '"+p', { noremap = true, silent = true, desc = "Paste from clipboard" })
+-- Paste from clipboard in insert mode
 keymap.set("i", "<C-p>", "<C-r>+", { noremap = true, silent = true, desc = "Paste from clipboard in insert mode" })
 
 -- Select all
@@ -52,15 +48,14 @@ keymap.set("n", "-", "<C-x>", { noremap = true, silent = true, desc = "Decrement
 keymap.set("x", "+", "<C-a>gv", { noremap = true, silent = true, desc = "Increment numbers" })
 keymap.set("x", "-", "<C-x>gv", { noremap = true, silent = true, desc = "Decrement numbers" })
 
--- Paste over selection keeping yanked text
-keymap.set(
-  "x",
-  "<leader>P",
-  '"_dP',
-  { noremap = true, silent = true, desc = "Paste over selection keeping yanked text" }
-)
-
 wk.add({
+  -- Clipboard
+  { mode = "n", "<leader>y", '"+y', desc = "Yank to clipboard" },
+  { mode = "x", "<leader>y", '"+y', desc = "Yank selection to clipboard" },
+  { mode = "n", "<leader>Y", '"+y$', desc = "Yank to end of line to clipboard" },
+  { mode = { "n", "x" }, "<leader>p", '"+p', desc = "Paste from clipboard" },
+  { mode = "x", "<leader>P", '"_dP', desc = "Paste over selection keeping yanked text" },
+
   -- Replace selected text
   { mode = "x", "<leader>r", [["_c]], desc = "Replace selection", icon = { icon = "" } },
 
