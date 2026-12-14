@@ -64,7 +64,7 @@ end
 
 _G.EditLineFromScooter = edit_line_from_scooter
 
--- Keybindings for scooter
+-- Search & replace keybindings
 wk.add({
   {
     mode = "n",
@@ -82,5 +82,54 @@ wk.add({
       open_scooter_with_text(selected_text)
     end,
     desc = "Search & replace selection (scooter)",
+  },
+
+  -- Replace occurrences of selected text
+  {
+    mode = "x",
+    "<leader>sR",
+    function()
+      -- Yank the selected text into the 'v' register
+      vim.cmd('normal! gv"vy')
+
+      -- Get the contents of the 'v' register
+      local selected_text = vim.fn.getreg("v")
+
+      if type(selected_text) ~= "string" then
+        return
+      end
+
+      -- Check if selected text is empty
+      if selected_text == "" then
+        vim.notify("No text selected", vim.log.levels.WARN)
+        return
+      end
+
+      -- Escape special characters for Vim's search
+      local escaped_text = vim.fn.escape(selected_text, "/\\")
+
+      -- Replace newlines with a special placeholder for substitution
+      escaped_text = escaped_text:gsub("\n", "\\n")
+
+      -- Prompt for replacement text
+      local replacement_text = vim.fn.input("Replace with: ")
+
+      -- Set up the search command
+      local cmd = string.format("%%s/%s/%s/gc", escaped_text, vim.fn.escape(replacement_text, "/\\"))
+
+      -- Provide information about confirmation options
+      vim.notify("Options: [y]es, [n]o, [a]ll, [q]uit, [l]ast", vim.log.levels.INFO)
+
+      -- Execute the command safely
+      local success, err = pcall(function()
+        vim.cmd(cmd)
+      end)
+
+      if not success then
+        vim.notify("Error executing substitution: " .. err, vim.log.levels.ERROR)
+      end
+    end,
+    desc = "Replace occurrences of selection",
+    icon = { icon = "", color = "yellow" },
   },
 })
