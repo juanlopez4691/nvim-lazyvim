@@ -44,7 +44,7 @@ keymap.set({ "n", "x" }, "<leader>p", '"+p', { noremap = true, silent = true, de
 keymap.set("i", "<C-p>", "<C-r>+", { noremap = true, silent = true, desc = "Paste from clipboard in insert mode" })
 
 -- Select all
-keymap.set({ "n", "x" }, "<C-a>", "0ggVG", { noremap = true, silent = true, desc = "Select all" })
+keymap.set({ "n", "x" }, "<C-a>", "ggVG", { noremap = true, silent = true, desc = "Select all" })
 
 -- Increments/decrement numbers
 keymap.set("n", "+", "<C-a>", { noremap = true, silent = true, desc = "Increment numbers" })
