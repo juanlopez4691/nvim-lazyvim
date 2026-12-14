@@ -54,7 +54,8 @@ wk.add({
   { mode = "x", "<leader>y", '"+y', desc = "Yank selection to clipboard" },
   { mode = "n", "<leader>Y", '"+y$', desc = "Yank to end of line to clipboard" },
   { mode = { "n", "x" }, "<leader>p", '"+p', desc = "Paste from clipboard" },
-  { mode = "x", "<leader>P", '"_dP', desc = "Paste over selection keeping yanked text" },
+  { mode = "n", "<leader>P", '"+P', desc = "Paste before from clipboard" },
+  { mode = "x", "<leader>P", '"_d"+P', desc = "Paste from clipboard keeping register" },
 
   -- Replace selected text
   { mode = "x", "<leader>r", [["_c]], desc = "Replace selection", icon = { icon = "" } },
