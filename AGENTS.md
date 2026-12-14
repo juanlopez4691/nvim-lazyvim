@@ -208,7 +208,9 @@ This repository contains **Lua, Markdown, JSON, and TOML** files.
 
 - Autocmds: `vim.api.nvim_create_autocmd` in `lua/config/autocmds.lua` or
   `lua/config/autocmds/`; keep idempotent and lightweight.
-- Keymaps: `vim.keymap.set` in `lua/config/keymaps.lua` or `lua/config/keys/`.
+- Keymaps: live in `lua/config/keys/`. Leader keymaps go through which-key
+  (`wk.add`); other keymaps use `vim.keymap.set` with a `desc`. Keys that
+  lazy-load a plugin stay in that plugin spec's `keys`.
 - Options: configure in `lua/config/options.lua` and let LazyVim autoload.
 - LSP servers (see `lua/plugins/nvim-lspconfig.lua`):
   - `lua_ls` (LuaJIT; globals include `vim`, `LazyVim`)
