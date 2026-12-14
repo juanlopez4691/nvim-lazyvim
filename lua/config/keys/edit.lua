@@ -38,19 +38,19 @@ keymap.set("i", "<C-H>", "<C-G>u<C-H>")
 
 -- Yank to unnamed register, paste from unnamed register
 keymap.set("n", "<leader>y", '"+y', { noremap = true, silent = true, desc = "Yank to clipboard" })
-keymap.set({ "v", "x" }, "<leader>y", '"+y', { noremap = true, silent = true, desc = "Yank selection to clipboard" })
+keymap.set("x", "<leader>y", '"+y', { noremap = true, silent = true, desc = "Yank selection to clipboard" })
 keymap.set({ "n" }, "<leader>Y", '"+y$', { noremap = true, silent = true, desc = "Yank to end of line to clipboard" })
-keymap.set({ "n", "v", "x" }, "<leader>p", '"+p', { noremap = true, silent = true, desc = "Paste from clipboard" })
+keymap.set({ "n", "x" }, "<leader>p", '"+p', { noremap = true, silent = true, desc = "Paste from clipboard" })
 keymap.set("i", "<C-p>", "<C-r>+", { noremap = true, silent = true, desc = "Paste from clipboard in insert mode" })
 
 -- Select all
-keymap.set({ "n", "v", "x" }, "<C-a>", "0ggVG", { noremap = true, silent = true, desc = "Select all" })
+keymap.set({ "n", "x" }, "<C-a>", "0ggVG", { noremap = true, silent = true, desc = "Select all" })
 
 -- Increments/decrement numbers
 keymap.set("n", "+", "<C-a>", { noremap = true, silent = true, desc = "Increment numbers" })
 keymap.set("n", "-", "<C-x>", { noremap = true, silent = true, desc = "Decrement numbers" })
-keymap.set("v", "+", "<C-a>gv", { noremap = true, silent = true, desc = "Increment numbers" })
-keymap.set("v", "-", "<C-x>gv", { noremap = true, silent = true, desc = "Decrement numbers" })
+keymap.set("x", "+", "<C-a>gv", { noremap = true, silent = true, desc = "Increment numbers" })
+keymap.set("x", "-", "<C-x>gv", { noremap = true, silent = true, desc = "Decrement numbers" })
 
 -- Paste over selection keeping yanked text
 keymap.set(
