@@ -54,17 +54,16 @@ nvim
 
 | Prefix | Purpose |
 | -------- | --------- |
-| `<leader>a` | AI assistants |
+| `<leader>a` | AI (OpenCode) |
 | `<leader>c` | Code (lint, symbols) |
 | `<leader>d` | Debug (DAP) |
 | `<leader>f` | Find / Pickers |
 | `<leader>g` | Git |
 | `<leader>l` | Laravel |
-| `<leader>o` | OpenCode (AI chat) |
-| `<leader>r` | Replace |
+| `<leader>r` | Replace selection |
 | `<leader>s` | Search & replace (scooter) |
 | `<leader>t` | Terminal |
-| `<leader>y` | Yank / Paste |
+| `<leader>y` `Y` `p` `P` | Clipboard yank / paste |
 | `<leader>z` | Lazy (plugin manager) |
 
 ## Project Structure
