@@ -22,7 +22,6 @@ return {
   event = { "BufEnter composer.json" },
   -- stylua: ignore
   keys = {
-    { "<leader>l", "", desc = "+laravel" },
     { "<leader>ll", function() Laravel.pickers.laravel() end, desc = "Laravel Picker" },
     { "<leader>la", function() Laravel.pickers.artisan() end, desc = "Artisan Picker" },
     { "<leader>lr", function() Laravel.pickers.routes() end, desc = "Routes Picker" },
