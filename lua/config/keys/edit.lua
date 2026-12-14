@@ -64,10 +64,10 @@ wk.add({
   -- Replace selected text
   { mode = "x", "<leader>r", [["_c]], desc = "Replace selection", icon = { icon = "" } },
 
-  -- Replace ocurrences of selected text
+  -- Replace occurrences of selected text
   {
-    mode = "v",
-    "<leader>R",
+    mode = "x",
+    "<leader>sR",
     function()
       -- Yank the selected text into the 'v' register
       vim.cmd('normal! gv"vy')

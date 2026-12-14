@@ -69,23 +69,18 @@ wk.add({
   {
     mode = "n",
     "<leader>sr",
-    group = "Search and replace",
-  },
-  {
-    mode = "n",
-    "<leader>sro",
     open_scooter,
-    desc = "Open scooter",
+    desc = "Search & replace (scooter)",
   },
   {
-    mode = "v",
-    "<leader>ar",
+    mode = "x",
+    "<leader>sr",
     function()
       -- Reselect visual selection before yanking
       vim.cmd('normal! gv"ay')
       local selected_text = vim.fn.getreg("a")
       open_scooter_with_text(selected_text)
     end,
-    desc = "Search selected text in scooter",
+    desc = "Search & replace selection (scooter)",
   },
 })
