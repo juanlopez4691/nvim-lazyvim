@@ -130,19 +130,22 @@ return {
       }
     end
 
-    -- Dynamically assign linters for PHP per buffer
-    vim.api.nvim_create_autocmd("FileType", {
-      pattern = "php",
+    -- linters_by_ft is global, but LazyVim only lints the current buffer
+    -- (debounced, after BufEnter), so re-select PHP linters on every enter.
+    vim.api.nvim_create_autocmd("BufEnter", {
       callback = function(args)
-        lint.linters_by_ft.php = get_php_linters(args.buf)
+        if vim.bo[args.buf].filetype == "php" then
+          lint.linters_by_ft.php = get_php_linters(args.buf)
+        end
       end,
     })
 
-    -- FileType fires before this plugin loads (on BufReadPost), so the autocmd
-    -- above misses the buffer that triggered the load. Select for it eagerly.
+    -- BufEnter fired before this plugin loaded for the buffer that triggered
+    -- the load. Write into opts: LazyVim replaces lint.linters_by_ft with it.
     local buf = vim.api.nvim_get_current_buf()
     if vim.bo[buf].filetype == "php" then
-      lint.linters_by_ft.php = get_php_linters(buf)
+      opts.linters_by_ft = opts.linters_by_ft or {}
+      opts.linters_by_ft.php = get_php_linters(buf)
     end
 
     return opts
