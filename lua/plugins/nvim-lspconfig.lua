@@ -32,25 +32,6 @@ return {
       twiggy_language_server = {
         filetypes = { "twig" },
       },
-      lua_ls = {
-        settings = {
-          Lua = {
-            diagnostics = {
-              globals = { "vim", "LazyVim" },
-            },
-            runtime = {
-              version = "LuaJIT",
-              path = vim.split(package.path, ";"),
-            },
-            workspace = {
-              library = {
-                [vim.fn.expand("$VIMRUNTIME/lua")] = true,
-                [vim.fn.expand("$VIMRUNTIME/lua/vim/lsp")] = true,
-              },
-            },
-          },
-        },
-      },
       antlersls = {
         filetypes = { "antlers", "html" },
         root_dir = function(bufnr, on_dir)
