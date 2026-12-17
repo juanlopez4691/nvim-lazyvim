@@ -9,50 +9,9 @@ return {
     },
     keymap = {
       preset = "enter",
-      ["<CR>"] = {
-        function(cmp)
-          if cmp.is_visible() then
-            cmp.accept()
-            return true
-          end
-
-          return false
-        end,
-        "fallback",
-      },
-      ["<Tab>"] = {
-        function(cmp)
-          if cmp.is_visible() then
-            cmp.select_next()
-            return true
-          end
-
-          return false
-        end,
-        "fallback",
-      },
-      ["<S-Tab>"] = {
-        function(cmp)
-          if cmp.is_visible() then
-            cmp.select_prev()
-            return true
-          end
-
-          return false
-        end,
-        "fallback",
-      },
-      ["<esc>"] = {
-        function(cmp)
-          if cmp.is_visible() then
-            cmp.cancel()
-            return true
-          end
-
-          return false
-        end,
-        "fallback",
-      },
+      ["<Tab>"] = { "select_next", "fallback" },
+      ["<S-Tab>"] = { "select_prev", "fallback" },
+      ["<esc>"] = { "cancel", "fallback" },
     },
     completion = {
       ghost_text = {
