@@ -32,9 +32,6 @@ return {
       twiggy_language_server = {
         filetypes = { "twig" },
       },
-      vtsls = {
-        filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact" },
-      },
       lua_ls = {
         settings = {
           Lua = {
