@@ -27,6 +27,7 @@ return {
             return {
               CursorLine = { bg = u.lighten(colors.mantle, 0.40, colors.base) },
               WinSeparator = { fg = "#809dc2" },
+              SnacksIndent = { fg = colors.surface1 },
               SnacksIndentScope = { fg = "#5e5e87" },
               Normal = { bg = colors.crust },
               NormalNC = { bg = colors.mantle },
