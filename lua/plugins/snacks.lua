@@ -15,9 +15,6 @@ return {
     input = {
       enabled = true,
     },
-    select = {
-      enabled = true,
-    },
     image = {
       enabled = true,
     },
@@ -82,11 +79,4 @@ return {
       },
     },
   },
-  config = function(_, opts)
-    Snacks.setup(opts)
-
-    -- Hook Snacks UI into Neovim
-    vim.ui.input = require("snacks.input").input
-    vim.ui.select = require("snacks.picker").select
-  end,
 }
