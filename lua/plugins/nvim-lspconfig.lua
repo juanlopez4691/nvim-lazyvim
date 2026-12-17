@@ -60,9 +60,6 @@ return {
           on_dir(vim.fs.root(bufnr, { "composer.json", ".git" }) or vim.fs.dirname(vim.api.nvim_buf_get_name(bufnr)))
         end,
       },
-      marksman = {
-        filetypes = { "markdown" },
-      },
     }, opts.servers)
 
     return opts
