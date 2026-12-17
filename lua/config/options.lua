@@ -39,7 +39,4 @@ vim.g.loaded_node_provider = 0
 -- Enable AI virtual text
 vim.g.ai_cmp = false
 
--- Disable native diagnostic virtual text in favor of tiny-inline-diagnostic
-vim.diagnostic.config({ virtual_text = false })
-
 vim.g.colorscheme = "catppuccin-mocha"

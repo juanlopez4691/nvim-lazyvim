@@ -4,6 +4,10 @@ return {
     opts = opts or {}
     opts.servers = opts.servers or {}
 
+    -- tiny-inline-diagnostic renders diagnostics instead
+    opts.diagnostics = opts.diagnostics or {}
+    opts.diagnostics.virtual_text = false
+
     local tailwind_filetypes = {
       "php",
       "html",
