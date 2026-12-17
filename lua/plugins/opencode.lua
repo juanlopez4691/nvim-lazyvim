@@ -32,9 +32,6 @@ return {
       },
     }
 
-    -- Required for `opts.events.reload`
-    vim.o.autoread = true
-
     local wk = require("which-key")
     local icon = "󰚩  "
 
