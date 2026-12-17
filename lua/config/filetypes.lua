@@ -13,7 +13,7 @@ vim.filetype.add({
     [".*%.blade%.php"] = "blade",
     [".*%.antlers%.html"] = "antlers",
     [".*%.antlers%.php"] = "antlers",
-    ["docker%-compose%.ya?ml"] = "yaml",
+    ["docker%-compose%.ya?ml"] = "yaml.docker-compose",
   },
 })
 
