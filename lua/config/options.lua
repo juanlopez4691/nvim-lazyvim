@@ -5,18 +5,8 @@
 -- Use default clipboard for yank/paste
 vim.opt.clipboard = ""
 
--- Set the backup directory, create it if it doesn't exist
-local backup_dir = vim.fn.expand("~/.nvim/backupdir")
----@cast backup_dir string
-
-if vim.fn.isdirectory(backup_dir) == 0 then
-  local ok = vim.fn.mkdir(backup_dir, "p")
-  if ok == -1 then
-    vim.notify("Failed to create backup directory: " .. backup_dir, vim.log.levels.WARN)
-  end
-end
-
-vim.opt.backupdir = backup_dir
+-- Keep backups out of project dirs: drop "." so nvim uses (and creates) stdpath("state")/backup
+vim.opt.backupdir:remove(".")
 vim.opt.backup = true
 
 vim.opt.listchars = {
