@@ -34,8 +34,8 @@ Agents should prefer the specific skill when available; fall back to this file.
 - Health checks:
   - `:checkhealth` (LSP/formatters/linters diagnostics)
   - `:messages` after reload to catch warnings/errors
-- Headless quick load (sanity): `nvim --headless +qa` (does not cover
-  lazy-loaded paths).
+- Headless quick load: `NVIM_APPNAME=nvim-lazyvim nvim --headless +qa`.
+  Without `NVIM_APPNAME`, nvim loads a different config.
 
 ## Commit Conventions
 
