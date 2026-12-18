@@ -85,8 +85,7 @@ lua/
 ## Contributing
 
 See [AGENTS.md](AGENTS.md) for detailed conventions, formatting rules, and
-agent-specific guidelines. Project-local skills are available under
-`.agents/skills/`.
+agent-specific guidelines.
 
 ## Useful Commands
 
