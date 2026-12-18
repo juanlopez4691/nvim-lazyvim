@@ -214,10 +214,8 @@ This repository contains **Lua, Markdown, JSON, and TOML** files.
   (`wk.add`); other keymaps use `vim.keymap.set` with a `desc`. Keys that
   lazy-load a plugin stay in that plugin spec's `keys`.
 - Options: configure in `lua/config/options.lua` and let LazyVim autoload.
-- LSP servers (see `lua/plugins/nvim-lspconfig.lua`):
-  - `lua_ls` (LuaJIT; globals include `vim`, `LazyVim`)
-  - `jsonls` (JSON)
-  - `marksman` (Markdown navigation)
+- LSP servers come from the LazyVim extras in `lazyvim.json`;
+  `lua/plugins/nvim-lspconfig.lua` only adds the ones they lack.
 - Treesitter and Mason: `lua/plugins/treesitter.lua`, `lua/plugins/mason.lua`.
 - Conform (formatting): event `BufWritePre`; see `:ConformInfo` for resolution.
 - nvim-lint (linting): see `lua/plugins/nvim-lint.lua`; use `:Lint`.
@@ -229,7 +227,7 @@ This repository contains **Lua, Markdown, JSON, and TOML** files.
 - Linting config: `lua/plugins/nvim-lint.lua`.
 - Formatting config: `lua/plugins/conform.lua`.
 - LSP setup: `lua/plugins/nvim-lspconfig.lua`.
-- Helpers reference: `lua/helpers/` (filesystem, keymap, list, snacks, split).
+- Helpers reference: `lua/helpers/` (filesystem, snacks, split).
 - Project skills: `.agents/skills/code`, `.agents/skills/format`,
   `.agents/skills/lint`, `.agents/skills/commit`.
 
