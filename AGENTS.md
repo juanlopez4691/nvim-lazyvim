@@ -165,7 +165,9 @@ This repository contains **Lua, Markdown, JSON, and TOML** files.
 - Do not manually `require` LazyVim autoloaded files under `lua/config/`:
   - `config/options.lua`, `config/keymaps.lua`, `config/autocmds.lua`
   - Files under `config/keys/` and `config/autocmds/`
-- Plugin specs live in `lua/plugins/*.lua` and return a spec table. Extend with
+- Plugin specs live in `lua/plugins/`, one plugin per file, named after the
+  plugin (`nvim-lint.lua`). To configure another plugin, add a new file
+  instead of turning an existing one into a list of specs. Extend with
   `vim.tbl_deep_extend("force", ...)` rather than rewriting.
 - Local helpers/utilities live in `lua/helpers/` and are imported via
   `require("helpers.<module>")`.
