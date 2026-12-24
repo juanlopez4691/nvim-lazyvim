@@ -1,4 +1,4 @@
--- Toggles for tiny-inline-diagnostic, which replaces native virtual text.
+-- Diagnostic toggles. tiny-inline-diagnostic replaces native virtual text.
 
 local tiny = "tiny-inline-diagnostic"
 
@@ -23,3 +23,20 @@ Snacks.toggle({
     require(tiny).toggle_cursor_only()
   end,
 }):map("<leader>uV")
+
+-- Disabling the phpcs namespace is not enough: tiny-inline-diagnostic ignores it.
+Snacks.toggle({
+  name = "PHPCS",
+  get = function()
+    return not vim.g.phpcs_hidden
+  end,
+  set = function(enabled)
+    vim.g.phpcs_hidden = not enabled
+    local lint = require("lint")
+    if enabled then
+      lint.try_lint()
+    else
+      vim.diagnostic.reset(lint.get_namespace("phpcs"))
+    end
+  end,
+}):map("<leader>uP")

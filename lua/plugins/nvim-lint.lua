@@ -119,6 +119,11 @@ return {
         stream = "stdout",
         ignore_exitcode = true,
         parser = function(output)
+          -- Toggled with <leader>uP
+          if vim.g.phpcs_hidden then
+            return {}
+          end
+
           -- phpcs may emit PHP deprecation/warning lines before the JSON payload;
           -- discard anything ahead of the first opening brace before decoding.
           local brace = output:find("{", 1, true)
