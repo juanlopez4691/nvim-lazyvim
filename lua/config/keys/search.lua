@@ -105,8 +105,8 @@ wk.add({
         return
       end
 
-      -- Escape special characters for Vim's search
-      local escaped_text = vim.fn.escape(selected_text, "/\\")
+      -- Match the selection literally
+      local escaped_text = "\\V" .. vim.fn.escape(selected_text, "/\\")
 
       -- Replace newlines with a special placeholder for substitution
       escaped_text = escaped_text:gsub("\n", "\\n")
@@ -115,7 +115,7 @@ wk.add({
       local replacement_text = vim.fn.input("Replace with: ")
 
       -- Set up the search command
-      local cmd = string.format("%%s/%s/%s/gc", escaped_text, vim.fn.escape(replacement_text, "/\\"))
+      local cmd = string.format("%%s/%s/%s/gc", escaped_text, vim.fn.escape(replacement_text, "/\\&~"))
 
       -- Provide information about confirmation options
       vim.notify("Options: [y]es, [n]o, [a]ll, [q]uit, [l]ast", vim.log.levels.INFO)
