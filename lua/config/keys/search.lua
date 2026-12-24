@@ -38,7 +38,8 @@ local function open_scooter_with_text(search_text)
   if scooter_term and scooter_term:buf_valid() then
     scooter_term:close()
   end
-  local escaped = vim.fn.shellescape(search_text:gsub("\r?\n", " "))
+  -- Extra parentheses drop gsub's match count, which shellescape would read as its {special} flag
+  local escaped = vim.fn.shellescape((search_text:gsub("\r?\n", " ")))
   if Snacks then
     scooter_term =
       Snacks.terminal.open("scooter --fixed-strings --search-text " .. escaped, { win = { position = "float" } })
