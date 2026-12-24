@@ -20,7 +20,8 @@ to learn how to start brushing your own feline.
 - **Neovim** >= 0.12
 - **Nerd Font** (e.g.
   [JetBrainsMono Nerd Font](https://www.nerdfonts.com/font-downloads))
-- **External tools**: `git`, `fzf`, `ripgrep`, `fd`, `lazygit`, `stylua`
+- **External tools**: `git`, `fzf`, `ripgrep`, `fd`, `lazygit`, `stylua`,
+  `tree-sitter`, `scooter`, `opencode` (v2)
 
 ## Installation
 
@@ -39,9 +40,9 @@ nvim
 
 | Language | LSP | Formatter | Linter |
 | ---------- | ----- | ----------- | -------- |
-| PHP | PHPantom | Pint, PHPCBF | PHPStan, PHPCS |
+| PHP | PHPantom | Pint, PHPCBF, PHP CS Fixer | PHPStan, PHPCS |
 | Blade | blade-nav | blade-formatter | — |
-| Twig | Twiggy LSP | — | — |
+| Twig | Twiggy LSP | twig-cs-fixer | twig-cs-fixer |
 | JavaScript/TypeScript | vtsls | Prettierd | ESLint |
 | Lua | EmmyLua | Stylua | — |
 | Tailwind CSS | Tailwind LSP | — | — |
@@ -93,7 +94,6 @@ agent-specific guidelines.
 | --------- | ------------- |
 | `:checkhealth` | Run Neovim health checks |
 | `:ConformInfo` | Inspect formatter resolution |
-| `:Lint` | Run linter on current buffer |
 | `:Lazy` | Open plugin manager |
 | `:Mason` | Open LSP/tool installer |
 | `:source %` | Reload current config file |
