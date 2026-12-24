@@ -3,6 +3,8 @@ return {
   opts = {
     formatters_by_ft = {
       javascript = { "prettierd", "prettier", stop_after_first = true },
+      typescript = { "prettierd", "prettier", stop_after_first = true },
+      typescriptreact = { "prettierd", "prettier", stop_after_first = true },
       php = { "pint", "phpcbf", "php_cs_fixer", stop_after_first = true },
       blade = { "blade-formatter" },
     },
