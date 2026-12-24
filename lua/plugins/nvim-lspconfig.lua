@@ -4,6 +4,13 @@ return {
     -- tiny-inline-diagnostic renders diagnostics instead
     diagnostics = { virtual_text = false },
     servers = {
+      phpantom_lsp = {
+        -- conform picks each project's formatter; without one, leave the code style alone
+        on_attach = function(client)
+          client.server_capabilities.documentFormattingProvider = false
+          client.server_capabilities.documentRangeFormattingProvider = false
+        end,
+      },
       antlersls = {
         root_dir = function(bufnr, on_dir)
           -- Plain html only counts in Statamic projects, which ship a "please" script

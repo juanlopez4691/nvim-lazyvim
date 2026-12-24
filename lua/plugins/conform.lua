@@ -21,6 +21,13 @@ return {
           return vim.fn.filereadable(root .. "/vendor/bin/phpcbf") == 1
         end,
       },
+      php_cs_fixer = {
+        -- Only use php-cs-fixer if the project configures it
+        cwd = function(_, ctx)
+          return vim.fs.root(ctx.buf, { ".php-cs-fixer.php", ".php-cs-fixer.dist.php" })
+        end,
+        require_cwd = true,
+      },
     },
   },
 }
