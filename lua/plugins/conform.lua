@@ -1,39 +1,26 @@
 return {
   "stevearc/conform.nvim",
-  event = { "BufWritePre" },
-  cmd = { "ConformInfo" },
-  opts = function(_, opts)
-    return vim.tbl_deep_extend("force", opts or {}, {
-      formatters_by_ft = {
-        javascript = { "prettierd", "prettier", stop_after_first = true },
-        php = { "pint", "phpcbf", "php_cs_fixer", stop_after_first = true },
-        python = { "isort", "black", stop_after_first = true },
-        blade = { "blade-formatter" },
+  opts = {
+    formatters_by_ft = {
+      javascript = { "prettierd", "prettier", stop_after_first = true },
+      php = { "pint", "phpcbf", "php_cs_fixer", stop_after_first = true },
+      blade = { "blade-formatter" },
+    },
+    formatters = {
+      pint = {
+        -- Only use pint if pint.json exists or vendor/bin/pint exists
+        condition = function(_, ctx)
+          local root = vim.fs.root(ctx.buf, { "pint.json", "vendor" }) or ctx.dirname
+          return vim.fn.filereadable(root .. "/pint.json") == 1 or vim.fn.filereadable(root .. "/vendor/bin/pint") == 1
+        end,
       },
-      formatters = {
-        injected = { options = { ignore_errors = true } },
-        pint = {
-          command = require("conform.util").find_executable({
-            "vendor/bin/pint", -- Project-local first
-            vim.fn.stdpath("data") .. "/mason/bin/pint", -- Mason second
-          }, "pint"), -- Fallback to PATH
-          args = { "$FILENAME" },
-          stdin = false,
-          -- Only use pint if pint.json exists or vendor/bin/pint exists
-          condition = function(_, ctx)
-            local root = vim.fs.root(ctx.buf, { "pint.json", "vendor" }) or ctx.dirname
-            return vim.fn.filereadable(root .. "/pint.json") == 1
-              or vim.fn.filereadable(root .. "/vendor/bin/pint") == 1
-          end,
-        },
-        phpcbf = {
-          -- Only use phpcbf if vendor/bin/phpcbf exists
-          condition = function(_, ctx)
-            local root = vim.fs.root(ctx.buf, { "vendor" }) or ctx.dirname
-            return vim.fn.filereadable(root .. "/vendor/bin/phpcbf") == 1
-          end,
-        },
+      phpcbf = {
+        -- Only use phpcbf if vendor/bin/phpcbf exists
+        condition = function(_, ctx)
+          local root = vim.fs.root(ctx.buf, { "vendor" }) or ctx.dirname
+          return vim.fn.filereadable(root .. "/vendor/bin/phpcbf") == 1
+        end,
       },
-    })
-  end,
+    },
+  },
 }
