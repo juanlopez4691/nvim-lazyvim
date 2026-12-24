@@ -26,5 +26,6 @@ end, { expr = true, desc = "Scroll half page up" })
 
 keymap.set("n", "G", "Gzz", { desc = "Scroll to end" })
 
-keymap.set("n", "n", "nzz", { desc = "Next occurrence" })
-keymap.set("n", "N", "Nzz", { desc = "Previous occurrence" })
+-- LazyVim's n/N (fixed direction, open folds) plus centering
+keymap.set("n", "n", "'Nn'[v:searchforward].'zvzz'", { expr = true, desc = "Next occurrence" })
+keymap.set("n", "N", "'nN'[v:searchforward].'zvzz'", { expr = true, desc = "Previous occurrence" })
