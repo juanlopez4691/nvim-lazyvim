@@ -8,42 +8,32 @@ return {
   {
     "catppuccin/nvim",
     name = "catppuccin-nvim",
+    main = "catppuccin", -- lazy.nvim can't infer it from the custom name
     lazy = true,
-    config = function()
-      require("catppuccin").setup({
-        integrations = {
-          gitsigns = true,
-          treesitter = true,
-          indent_blankline = {
-            enabled = false,
-            scope_color = "",
-            colored_indent_levels = true,
-          },
-        },
-        highlight_overrides = {
-          all = function(colors)
-            local u = require("catppuccin.utils.colors")
+    opts = {
+      highlight_overrides = {
+        all = function(colors)
+          local u = require("catppuccin.utils.colors")
 
-            return {
-              CursorLine = { bg = u.lighten(colors.mantle, 0.40, colors.base) },
-              WinSeparator = { fg = "#809dc2" },
-              SnacksIndent = { fg = colors.surface1 },
-              SnacksIndentScope = { fg = "#5e5e87" },
-              Normal = { bg = colors.crust },
-              NormalNC = { bg = colors.mantle },
-              WinBar = { fg = colors.text, bg = "NONE" },
-              WinBarNC = { fg = colors.text, bg = colors.base },
-              WinBarContent = { fg = colors.text, bg = "#405e86" },
-              WinBarContentNC = { fg = "#809dc2", bg = colors.base },
-              DiffAdd = { bg = "#006400" },
-              DiffChange = { bg = "#184e77" },
-              DiffDelete = { bg = "#a4161a" },
-              DiffText = { bg = "#003566" },
-            }
-          end,
-        },
-      })
-    end,
+          return {
+            CursorLine = { bg = u.lighten(colors.mantle, 0.40, colors.base) },
+            WinSeparator = { fg = "#809dc2" },
+            SnacksIndent = { fg = colors.surface1 },
+            SnacksIndentScope = { fg = "#5e5e87" },
+            Normal = { bg = colors.crust },
+            NormalNC = { bg = colors.mantle },
+            WinBar = { fg = colors.text, bg = "NONE" },
+            WinBarNC = { fg = colors.text, bg = colors.base },
+            WinBarContent = { fg = colors.text, bg = "#405e86" },
+            WinBarContentNC = { fg = "#809dc2", bg = colors.base },
+            DiffAdd = { bg = "#006400" },
+            DiffChange = { bg = "#184e77" },
+            DiffDelete = { bg = "#a4161a" },
+            DiffText = { bg = "#003566" },
+          }
+        end,
+      },
+    },
   },
   {
     "folke/tokyonight.nvim",
