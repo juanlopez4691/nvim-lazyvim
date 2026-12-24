@@ -1,5 +1,5 @@
 local lsp_icons = {
-  lua_ls = "",
+  emmylua_ls = "",
   pyright = "",
   tsserver = "",
   gopls = "",

@@ -27,6 +27,9 @@ vim.g.root_spec = {
 -- phpantom as PHP LSP
 vim.g.lazyvim_php_lsp = "phpantom_lsp"
 
+-- EmmyLua as Lua LSP
+vim.g.lazyvim_lua_lsp = "emmylua_ls"
+
 -- Enable LSP code lens
 vim.lsp.codelens.enable(true)
 
