@@ -4,9 +4,6 @@ return {
     { "xzbdmw/colorful-menu.nvim" },
   },
   opts = {
-    sources = {
-      default = { "lsp", "buffer", "snippets", "path" },
-    },
     keymap = {
       preset = "enter",
       ["<Tab>"] = { "select_next", "fallback" },
