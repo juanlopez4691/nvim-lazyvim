@@ -96,6 +96,9 @@ return {
   opts = function(_, opts)
     local lint = require("lint")
 
+    -- Same tool as the formatter; twigcs has no phar for current PHP versions
+    opts.linters_by_ft.twig = { "twig-cs-fixer" }
+
     -- Define custom phpcs linter. Wrapped in a function so cmd and cwd are
     -- resolved per lint invocation (nvim-lint reads `cwd` literally, not as a
     -- function).
