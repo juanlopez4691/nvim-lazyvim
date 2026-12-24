@@ -93,7 +93,6 @@ end
 -- Return plugin specification for LazyVim
 return {
   "mfussenegger/nvim-lint",
-  event = { "BufWritePost", "BufReadPost", "InsertLeave" },
   opts = function(_, opts)
     local lint = require("lint")
 
