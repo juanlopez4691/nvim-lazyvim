@@ -1,5 +1,6 @@
 return {
   "folke/noice.nvim",
+  opts_extend = { "routes" },
   opts = {
     presets = {
       command_palette = false,
