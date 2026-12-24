@@ -43,7 +43,7 @@ nvim
 | Blade | blade-nav | blade-formatter | — |
 | Twig | Twiggy LSP | — | — |
 | JavaScript/TypeScript | vtsls | Prettierd | ESLint |
-| Lua | LuaLS | Stylua | — |
+| Lua | EmmyLua | Stylua | — |
 | Tailwind CSS | Tailwind LSP | — | — |
 | Docker | Docker LSP | — | — |
 | JSON | JSON LSP | — | — |
