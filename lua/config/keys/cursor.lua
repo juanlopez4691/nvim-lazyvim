@@ -2,16 +2,18 @@ local keymap = vim.keymap
 
 -- Fixes issues with Snacks smooth scroll and centering on screen
 -- See https://github.com/folke/snacks.nvim/discussions/1030#discussioncomment-12109404
-local smoothScroll_timer = nil
+local scroll_timers = {} -- per window, so each one gets its own scrolloff back
 local smoothScroll = function(keys)
-  ---@diagnostic disable-next-line: unnecessary-if
-  if smoothScroll_timer then
-    smoothScroll_timer:close()
+  local win = vim.api.nvim_get_current_win()
+  if scroll_timers[win] then
+    scroll_timers[win]:close()
   end
-  vim.wo.scrolloff = 999
-  smoothScroll_timer = vim.defer_fn(function()
-    vim.wo.scrolloff = 8
-    smoothScroll_timer = nil
+  vim.wo[win].scrolloff = 999
+  scroll_timers[win] = vim.defer_fn(function()
+    scroll_timers[win] = nil
+    if vim.api.nvim_win_is_valid(win) then
+      vim.wo[win].scrolloff = 8
+    end
   end, 500)
   return keys
 end
